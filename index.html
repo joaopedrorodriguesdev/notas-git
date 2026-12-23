@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprendendo git</title>
+  <style>
+    code {
+      background-color: rgb(37, 37, 37);
+      color: white;
+      padding: 6px;
+      font-family: monospace;
+      font-weight: bold;
+    }
+    code::before {
+      content: "$ ";
+    }
+    body {
+      background-color: #e4e4e4;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center;">Notas do aprendendo git</h1>
+  <article style="display: flex; justify-content: center; flex-direction: row;">
+    <section style="padding: 13px; border: 1px solid black; border-radius: 8px; background-color: white; width: 800px;">
+      <h2>Repositórios locais: </h2>
+      <hr>
+      <h3>Pegando a versão do git</h3>
+      <code>git version</code>
+      <hr>
+      <h3>Imprimindo diretório atual</h3>
+      <code>pwd</code>
+      <hr>
+      <h3>Trocando de diretório</h3>
+      <code>cd &lt;diretório&gt;</code>
+      <hr>
+      <h3>Criando um diretório</h3>
+      <code>mkdir &lt;nome do diretório&gt;</code>
+      <hr>
+      <h3>Listando itens do diretório</h3>
+      <code>ls</code>
+      <hr>
+      <h3>Listando todos os itens do diretório</h3>
+      <code>ls -a</code>
+      <hr>
+      <h3>Listando configurações globais do git</h3>
+      <code>git config --global --list</code>
+      <hr>
+      <h3>Definindo variáveis de nome e email</h3>
+      <code>git config --global user.email &quot;&lt;seu email&gt;&quot;</code>
+      <code>git config --global user.name &quot;&lt;seu nome&gt;&quot;</code>
+      <hr>
+      <h3>Criando repo local e definindo nome da branch principal</h3>
+      <code>git init -b &quot;&lt;nome da branch&gt;&quot;</code>
+      <hr>
+      <h3>Vendo o estado do diretório de trabalho e área de preparação</h3>
+      <code>git status</code>
+      <hr>
+      <h3>Adicionando arquivos na área de preparação</h3>
+      <p>Para um único arquivo: <code>git add &lt;nome do arquivo&gt;</code></p>
+      <p>Para vários arquivos: <code>git add &lt;nome do arquivo&gt; &lt;nome do arquivo&gt; &lt;nome do arquivo&gt;...</code></p>
+      <p>Para todos os arquivos modificados: <code>git add -A</code></p>
+      <hr>
+      <h3>Removendo arquivos na área de preparação</h3>
+      <p><code>git restore --staged &lt;nome do arquivo&gt;</code></p>
+      <hr>
+      <h3>Fazendo um commit</h3>
+      <p>A mensagem deve ser uma breve descrição das mudanças feitas</p>
+      <code>git commit -m &quot;&lt;mensagem&gt;&quot;</code>
+      <hr>
+      <h3>Visualizando histórico de commits</h3>
+      <p>Do branch atual <code>git log</code></p>
+      <p>De todos os branchs do repositório local <code>git log --all</code></p>
+      <hr>
+      <h3>Branches</h3>
+      <p>Listar branches do repositório local: <code>git branch</code></p>
+      <p>Listar branches do repositório local e branches de rastreamento remoto: <code>git branch --all</code></p>
+      <p>Criar um branch com um determinado nome: <code>git branch &lt;nome do branch&gt;</code></p>
+      <p>Deletando um branch local: <code>git branch -d &lt;nome do branch&gt;</code></p>
+      <p>Adicionando um branch upstream para o branch local atual: <code>git branch -u &lt;nome_remoto&gt;/&lt;nome_branch&gt;</code></p>
+      <p>Trocando de branch: <code>git checkout &lt;nome do branch&gt;</code></p>
+      <p>Trocando para uma versão específica do branch: <code>git checkout &lt;hash do commit&gt;</code></p>
+      <p>Criando um branch e trocando para ele em seguida: <code>git checkout -b &lt;nome do branch&gt;</code></p>
+      <hr>
+      <h3>Fazendo um merge</h3>
+      <p>Fazendo o merge de dois branchs <code>git merge &lt;nome do branch&gt;</code></p>
+      <p>Interrompendo um merge e voltando ao estado anterior <code>git merge --abort</code></p>
+      <hr>
+       <h3>Fazendo um rebase</h3>
+        <p>Replica o histórico de commits de um branch no seu atual <code>git rebase &lt;nome do branch&gt;</code></p>
+        <p>Continua o processo de rebase após resolução de um conflito de merge <code>git rebase --continue</code></p>
+        <p>Caso deseje descartar e voltar ao estado anterior ao rebase use <code>git rebase --abort</code></p>
+      <hr>
+    </section>
+  </article>
+  <article style="display: flex; justify-content: center; flex-direction: row; padding-top: 20px;">
+    <section style="padding: 13px; border: 1px solid black; border-radius: 8px; background-color: white; width: 800px;">
+      <h2>Repositórios remotos: </h2>
+      <hr>
+      <h3>Comandos remote</h3>
+      <p>Adicionando um repositório remoto ao repositório local: <code>git remote add &lt;nome_remoto&gt; &lt;URL&gt;</code></p>
+      <p>Listando repositórios remotos armazenados no repositório local <code>git remote</code></p>
+      <p>Listando repositórios remotos armazenados no repositório local(com URL's) <code>git remote -v</code></p>
+      <p>Listando repositórios remotos armazenados no repositório local e upstreams(se houver)<code>git remote -vv</code></p>
+      <hr>
+      <h3>Comandos push</h3>
+      <p>Enviando dados locais para um repositório remoto <code>git push &lt;nome_remoto&gt; &lt;nome_branch&gt;</code></p>
+      <p>Deletando um branch remoto + branch de rastreamento local <code>git push &lt;nome_remoto&gt; -d &lt;nome_branch&gt;</code></p>
+      <hr>
+      <h3>Clonando um repositório</h3>
+      <p>Clonando um repositório remoto <code>git clone &lt;URL&gt; &lt;nome_diretório&gt;</code></p>
+      <hr>
+      <h3>Comando fetch</h3>
+      <p>Atualizando dados locais conforme os remotos <code>git fetch &lt;nome_remoto&gt;</code> ou <code>git fetch</code>(Padroniza para &apos;origin&apos;)</p>
+      <p>Baixando dados remotos e deletando branches de rastreamento remotos que foram deletados no serviço de hospedagem <code>git fetch -p &lt;nome_remoto&gt;</code> ou <code>git fetch -p</code></p>
+      <hr>
+      <h3>Comando pull</h3>
+      <p>Faz o fetch de alterações no &lt;nome_remoto&gt; e grava em &lt;nome_branch&gt;
+      <br> <code>git pull &lt;nome_remoto&gt; &lt;nome_branch&gt;</code></p>
+      <p>Caso possua um branch upstream definido <code>git pull</code></p>
+      <hr>
+    </section>
+  </article>
+</body>
+</html>
